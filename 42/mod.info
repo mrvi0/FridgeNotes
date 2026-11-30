@@ -1,10 +1,10 @@
 name=Fridge Notes
 id=FridgeNotes
-description=Sticky notes left on fridges and in fridge loot: grocery lists, "gone to Louisville", kids' reminders. Read them for a little lived-in Knox Country lore.
+description=Sticky notes stuck to Knox Country fridges. Right-click a fridge to read — Close or Take the note into your inventory with the same text.
 
-<LINE><LINE>Sandbox page "Fridge Notes": spawn weight in fridge containers.
+<LINE><LINE>About 200 unique messages (EN + RU). Sandbox: chance a fridge has a note.
 poster=poster.png
 icon=icon.png
-modversion=0.1.0
-versionMin=42.0.0
+modversion=0.2.0
+versionMin=42.20
 author=Bayt

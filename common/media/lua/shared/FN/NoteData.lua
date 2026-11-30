@@ -26,6 +26,26 @@ function FN.NoteData.isNote(item)
     return item:getFullType() == FN.ITEM_TYPE
 end
 
+function FN.NoteData.setIndex(item, index)
+    if not FN.NoteData.isNote(item) then
+        return nil
+    end
+    local b = bag(item)
+    if not b then
+        return nil
+    end
+    local i = tonumber(index) or 1
+    if i < 1 then
+        i = 1
+    end
+    local n = FN.Texts.count()
+    if n > 0 and i > n then
+        i = ((i - 1) % n) + 1
+    end
+    b.index = i
+    return b
+end
+
 function FN.NoteData.ensure(item)
     if not FN.NoteData.isNote(item) then
         return nil
@@ -35,7 +55,11 @@ function FN.NoteData.ensure(item)
         return nil
     end
     if not b.index then
-        b.index = FN.Texts.pickIndex(nil)
+        if FN._pendingIndex then
+            b.index = FN._pendingIndex
+        else
+            b.index = FN.Texts.pickIndex(nil)
+        end
     end
     return b
 end

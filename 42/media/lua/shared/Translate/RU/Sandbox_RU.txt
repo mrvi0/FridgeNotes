@@ -1,4 +1,4 @@
 Sandbox_RU = {
     Sandbox_FridgeNotes = "Fridge Notes",
-    Sandbox_FridgeNotes_SpawnWeight = "Вес в луте холодильников (больше = чаще)",
+    Sandbox_FridgeNotes_ChancePercent = "Шанс, что на холодильнике есть записка (%)",
 }

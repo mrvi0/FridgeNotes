@@ -1,4 +1,4 @@
 Sandbox_EN = {
     Sandbox_FridgeNotes = "Fridge Notes",
-    Sandbox_FridgeNotes_SpawnWeight = "Fridge loot weight (higher = more notes)",
+    Sandbox_FridgeNotes_ChancePercent = "Chance a fridge has a sticky note (%)",
 }

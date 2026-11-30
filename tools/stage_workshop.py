@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Подготовка staging-папки для загрузки мода в Steam Workshop из игры."""
+"""Build the Steam Workshop staging folder from the repository.
+
+Run: python tools/stage_workshop.py
+"""
 from __future__ import annotations
 
 import os
@@ -7,11 +10,18 @@ import shutil
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-MOD_NAME = "FridgeNotes"
-MOD_DIRS = ("42", "common")
-TITLE = "Fridge Notes [B42]"
-TAGS = "Build 42,Literature,Realistic,Multiplayer,Silly/Fun"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _config import load, mod_root
+
+ROOT = mod_root()
+CFG = load(ROOT)
+MOD_NAME = CFG["id"]
+MOD_DIRS = tuple(CFG.get("version_dirs") or ["42", "42.22"]) + ("common",)
+# dedupe while preserving order
+_seen: set[str] = set()
+MOD_DIRS = tuple(d for d in MOD_DIRS if not (d in _seen or _seen.add(d)))
+TITLE = CFG.get("title") or MOD_NAME
+TAGS = CFG.get("tags") or "Build 42"
 
 
 def _running_in_wsl() -> bool:
@@ -36,6 +46,7 @@ def zomboid_home() -> Path:
         if _running_in_wsl():
             return _win_path_to_wsl(raw) / "Zomboid"
         return Path(raw) / "Zomboid"
+
     parts = ROOT.parts
     if "Users" in parts:
         i = parts.index("Users")
@@ -61,7 +72,7 @@ def build_workshop_txt(version: str) -> str:
         if desc_lines and desc_lines[-1] == "":
             desc_lines.pop()
     else:
-        desc_lines = ["Sticky notes on fridges in Knox Country."]
+        desc_lines = [TITLE]
 
     lines = ["version=1", f"title={TITLE}"]
     lines += [f"description={line}" for line in desc_lines]
@@ -69,9 +80,29 @@ def build_workshop_txt(version: str) -> str:
     return "\r\n".join(lines) + "\r\n"
 
 
+def _remove_bogus_mnt_staging() -> None:
+    up = os.environ.get("USERPROFILE") or ""
+    candidates = [
+        Path("/mnt/c/mnt/c/Users/vital/Zomboid/Workshop") / MOD_NAME,
+        Path(r"C:\mnt\c\Users\vital\Zomboid\Workshop") / MOD_NAME,
+    ]
+    if up:
+        drive = Path(up).drive
+        if drive:
+            candidates.append(
+                Path(f"{drive}/mnt/c") / Path(up).relative_to(Path(up).anchor) / "Zomboid" / "Workshop" / MOD_NAME
+            )
+    for bogus in candidates:
+        if bogus.exists():
+            shutil.rmtree(bogus, ignore_errors=True)
+            print(f"removed bogus staging: {bogus}", file=sys.stderr)
+
+
 def main() -> None:
     workshop_root = zomboid_home() / "Workshop"
     stage = workshop_root / MOD_NAME
+
+    _remove_bogus_mnt_staging()
 
     if stage.exists():
         shutil.rmtree(stage)
@@ -102,9 +133,9 @@ def main() -> None:
         fh.write(build_workshop_txt(version))
 
     print(f"staging: {stage}")
-    print(f"файлов мода: {copied} | версия: {version}")
-    print(f"preview.png: {'есть' if (stage / 'preview.png').exists() else 'НЕТ'}")
-    print("в загрузчике PZ выбрать папку:", MOD_NAME)
+    print(f"mod files: {copied} | version: {version}")
+    print(f"preview.png: {'yes' if (stage / 'preview.png').exists() else 'NO'}")
+    print("in the PZ uploader pick folder:", MOD_NAME)
 
 
 if __name__ == "__main__":

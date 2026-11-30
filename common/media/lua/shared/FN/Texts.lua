@@ -5,29 +5,20 @@ require "FN/Config"
 FN = FN or {}
 FN.Texts = FN.Texts or {}
 
--- Keep keys ASCII. Bodies live in Translate/*/UI_*.txt as UI_FN_Body_NN.
-FN.Texts.KEYS = {
-    "UI_FN_Body_01",
-    "UI_FN_Body_02",
-    "UI_FN_Body_03",
-    "UI_FN_Body_04",
-    "UI_FN_Body_05",
-    "UI_FN_Body_06",
-    "UI_FN_Body_07",
-    "UI_FN_Body_08",
-    "UI_FN_Body_09",
-    "UI_FN_Body_10",
-    "UI_FN_Body_11",
-    "UI_FN_Body_12",
-    "UI_FN_Body_13",
-    "UI_FN_Body_14",
-    "UI_FN_Body_15",
-    "UI_FN_Body_16",
-    "UI_FN_Body_17",
-    "UI_FN_Body_18",
-    "UI_FN_Body_19",
-    "UI_FN_Body_20",
-}
+local function keyFor(i)
+    if i < 10 then
+        return "UI_FN_Body_00" .. tostring(i)
+    end
+    if i < 100 then
+        return "UI_FN_Body_0" .. tostring(i)
+    end
+    return "UI_FN_Body_" .. tostring(i)
+end
+
+FN.Texts.KEYS = {}
+for i = 1, FN.NOTE_COUNT do
+    FN.Texts.KEYS[i] = keyFor(i)
+end
 
 function FN.Texts.count()
     return #FN.Texts.KEYS
@@ -36,7 +27,7 @@ end
 function FN.Texts.keyAt(index)
     local n = FN.Texts.count()
     if n < 1 then
-        return "UI_FN_Body_01"
+        return "UI_FN_Body_001"
     end
     local i = tonumber(index) or 1
     if i < 1 then

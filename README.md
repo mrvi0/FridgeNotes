@@ -1,6 +1,7 @@
 # Fridge Notes [B42]
 
-Sticky notes in fridge loot: grocery lists, family reminders, early-outbreak scribbles.
+Sticky notes on Knox Country fridges. Right-click a fridge → read → **Take note** or **Close**.
+Taken notes keep the same text in inventory.
 
 ## Install (dev)
 
@@ -24,4 +25,12 @@ python tools/stage_workshop.py
 
 ## Sandbox
 
-**Fridge Notes → Spawn weight** — loot weight in fridge procedural lists (default `1.0`, `0` disables).
+**Fridge Notes → Chance (%)** — probability a fridge has a sticky note (default `35`, `0` disables).
+
+## Notes corpus
+
+```bat
+python tools/gen_notes.py
+```
+
+Regenerates EN/RU `UI_*.txt` (~200 bodies). Edit `tools/gen_notes.py` to change texts.

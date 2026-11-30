@@ -1,0 +1,9 @@
+id = "FridgeNotes"
+title = "Fridge Notes [B42]"
+prefix = "FN"
+tags = "Build 42,Items,Literature,Realistic,Atmosphere"
+has_items = true
+version_min = "42.20"
+modversion = "0.2.0"
+author = "Bayt"
+version_dirs = ["42"]

@@ -1,14 +1,31 @@
 #!/usr/bin/env python3
-"""Сборка чистого архива мода для бэкапа."""
+"""Pack a clean zip of the mod for backup or manual upload.
+
+Run: python tools/pack.py
+"""
 from __future__ import annotations
 
+import sys
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _config import load, mod_root
+
+ROOT = mod_root()
+CFG = load(ROOT)
+MOD_NAME = CFG["id"]
 DIST = ROOT / "dist"
 EXCLUDE_DIRS = {".git", "tools", "docs", "dist", "__pycache__", ".venv"}
-EXCLUDE_FILES = {"AGENTS.md", "README.md", "CHANGELOG.md", "WORKSHOP.md", ".gitignore", ".gitattributes"}
+EXCLUDE_FILES = {
+    "AGENTS.md",
+    "README.md",
+    "CHANGELOG.md",
+    "WORKSHOP.md",
+    ".gitignore",
+    ".gitattributes",
+    "b4d.toml",
+}
 
 
 def mod_version() -> str:
@@ -22,7 +39,7 @@ def mod_version() -> str:
 def main() -> None:
     version = mod_version()
     DIST.mkdir(exist_ok=True)
-    out = DIST / f"FridgeNotes-{version}.zip"
+    out = DIST / f"{MOD_NAME}-{version}.zip"
     count = 0
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
         for path in sorted(ROOT.rglob("*")):
@@ -33,10 +50,10 @@ def main() -> None:
                 continue
             if rel.suffix == ".zip":
                 continue
-            zf.write(path, arcname=str(Path("FridgeNotes") / rel))
+            zf.write(path, arcname=str(Path(MOD_NAME) / rel))
             count += 1
-    print(f"собрано файлов: {count}")
-    print(f"архив: {out} ({out.stat().st_size // 1024} KB)")
+    print(f"files packed: {count}")
+    print(f"archive: {out} ({out.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

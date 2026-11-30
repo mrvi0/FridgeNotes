@@ -5,6 +5,7 @@ FN = FN or {}
 FN.MOD_ID = "FridgeNotes"
 FN.MODDATA_KEY = "FN"
 FN.ITEM_TYPE = "FN.FridgeNote"
+FN.NOTE_COUNT = 200
 
--- Default loot weight injected into fridge procedural lists (sandbox overrides).
-FN.DEFAULT_WEIGHT = 1.0
+-- Chance (0-100) that a fridge has a sticky note when first checked.
+FN.DEFAULT_CHANCE = 35

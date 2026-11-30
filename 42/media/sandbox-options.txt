@@ -1,11 +1,11 @@
-/* Fridge Notes — sticky notes in fridge loot */
+/* Fridge Notes — chance a fridge has a sticky note */
 
-option FridgeNotes.SpawnWeight
+option FridgeNotes.ChancePercent
 {
-    type = double,
-    default = 1.0,
+    type = integer,
+    default = 35,
     min = 0,
-    max = 50,
+    max = 100,
     page = FridgeNotes,
-    translation = FridgeNotes_SpawnWeight,
+    translation = FridgeNotes_ChancePercent,
 }

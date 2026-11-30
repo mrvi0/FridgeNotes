@@ -1,4 +1,4 @@
--- Fridge Notes — OnCreate for loot-spawned notes (shared so script can resolve it).
+-- Fridge Notes — OnCreate when a note item is created (sets text index).
 
 require "FN/Config"
 require "FN/NoteData"
