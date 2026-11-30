@@ -107,7 +107,12 @@ def build_workshop_txt(version: str) -> str:
     else:
         desc_lines = [TITLE]
 
-    lines = ["version=1", f"title={TITLE}"]
+    lines = ["version=1"]
+    wid = str(CFG.get("workshop_id") or "").strip()
+    if wid:
+        # Required after first publish — without it the next Upload creates a new item.
+        lines.append(f"id={wid}")
+    lines.append(f"title={TITLE}")
     lines += [f"description={line}" for line in desc_lines]
     # tags=… are the Workshop categories the in-game PZ uploader applies on Create/Update
     lines += [f"tags={TAGS}", f"visibility={VISIBILITY}", f"modversion={version}"]
