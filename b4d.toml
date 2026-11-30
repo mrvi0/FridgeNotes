@@ -7,3 +7,5 @@ version_min = "42.20"
 modversion = "0.2.0"
 author = "Bayt"
 version_dirs = ["42"]
+motif = "papers"
+brand = "dossier"
