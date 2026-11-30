@@ -9,6 +9,7 @@
 - Sandbox: chance (%) instead of loot weight
 - B4D tools (`b4d.toml`, refreshed `tools/`)
 - MP: `TakeNote` client command + deterministic per-tile roll
+- Published: https://steamcommunity.com/sharedfiles/filedetails/?id=3848404053
 
 ## 0.1.0 — 2026-11-30
 

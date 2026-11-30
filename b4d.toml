@@ -6,6 +6,7 @@ has_items = true
 version_min = "42.20"
 modversion = "0.2.0"
 author = "Bayt"
+workshop_id = "3848404053"
 visibility = "public"
 brand = "dossier"
 motif = "papers"
