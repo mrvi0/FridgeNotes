@@ -2,8 +2,11 @@
 """Sync the Workshop description with the local docs file.
 
 Modes:
-    python tools/sync_description.py            # download live description into the file
+    python tools/sync_description.py            # download live EN description into the file
     python tools/sync_description.py --check    # compare only
+
+For multilingual bodies + Workshop tags/categories use tools/workshop.py
+(or: b4d workshop pull|push|check|tags).
 """
 from __future__ import annotations
 

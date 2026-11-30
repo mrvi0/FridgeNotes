@@ -21,7 +21,40 @@ MOD_DIRS = tuple(CFG.get("version_dirs") or ["42", "42.22"]) + ("common",)
 _seen: set[str] = set()
 MOD_DIRS = tuple(d for d in MOD_DIRS if not (d in _seen or _seen.add(d)))
 TITLE = CFG.get("title") or MOD_NAME
-TAGS = CFG.get("tags") or "Build 42"
+
+
+def _tags_list(raw: object) -> list[str]:
+    """Parse b4d.toml tags; PZ workshop.txt requires semicolon separators."""
+    if isinstance(raw, list):
+        parts = [str(t).strip() for t in raw if str(t).strip()]
+    else:
+        text = str(raw or "Build 42").replace(",", ";")
+        parts = [p.strip() for p in text.split(";") if p.strip()]
+    return parts or ["Build 42"]
+
+
+def _allowed_workshop_tags() -> set[str] | None:
+    """Load media/WorkshopTags.txt from a local PZ install when present."""
+    candidates = [
+        Path(r"C:/Program Files (x86)/Steam/steamapps/common/ProjectZomboid/media/WorkshopTags.txt"),
+        Path("/mnt/c/Program Files (x86)/Steam/steamapps/common/ProjectZomboid/media/WorkshopTags.txt"),
+    ]
+    for path in candidates:
+        if path.is_file():
+            return {ln.strip() for ln in path.read_text(encoding="utf-8").splitlines() if ln.strip()}
+    return None
+
+
+_tag_parts = _tags_list(CFG.get("tags") or "Build 42")
+_allowed = _allowed_workshop_tags()
+if _allowed is not None:
+    _bad = [t for t in _tag_parts if t not in _allowed]
+    if _bad:
+        print(f"[B4D] WARN: unknown Workshop tags (not in WorkshopTags.txt): {', '.join(_bad)}")
+        _tag_parts = [t for t in _tag_parts if t in _allowed] or ["Build 42"]
+# SteamWorkshopItem.readWorkshopTxt splits tags= on ';' (not commas).
+TAGS = ";".join(_tag_parts)
+VISIBILITY = str(CFG.get("visibility") or "public").strip().lower() or "public"
 
 
 def _running_in_wsl() -> bool:
@@ -76,7 +109,8 @@ def build_workshop_txt(version: str) -> str:
 
     lines = ["version=1", f"title={TITLE}"]
     lines += [f"description={line}" for line in desc_lines]
-    lines += [f"tags={TAGS}", "visibility=public", f"modversion={version}"]
+    # tags=… are the Workshop categories the in-game PZ uploader applies on Create/Update
+    lines += [f"tags={TAGS}", f"visibility={VISIBILITY}", f"modversion={version}"]
     return "\r\n".join(lines) + "\r\n"
 
 
@@ -135,6 +169,8 @@ def main() -> None:
     print(f"staging: {stage}")
     print(f"mod files: {copied} | version: {version}")
     print(f"preview.png: {'yes' if (stage / 'preview.png').exists() else 'NO'}")
+    print(f"tags: {TAGS}")
+    print(f"visibility: {VISIBILITY}")
     print("in the PZ uploader pick folder:", MOD_NAME)
 
 
