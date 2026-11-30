@@ -1,0 +1,15 @@
+module FN
+{
+    item FridgeNote
+    {
+        DisplayCategory = Literature,
+        Weight = 0.05,
+        ItemType = base:literature,
+        Icon = Note1,
+        StaticModel = Note1,
+        WorldStaticModel = Note1,
+        ReadType = photo,
+        Tags = base:fastread,
+        OnCreate = FN.OnCreateFridgeNote,
+    }
+}

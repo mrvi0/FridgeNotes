@@ -1,0 +1,11 @@
+/* Fridge Notes — sticky notes in fridge loot */
+
+option FridgeNotes.SpawnWeight
+{
+    type = double,
+    default = 1.0,
+    min = 0,
+    max = 50,
+    page = FridgeNotes,
+    translation = FridgeNotes_SpawnWeight,
+}
