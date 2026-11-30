@@ -33,12 +33,16 @@ except ImportError as exc:
 
 FONT_BOLD_CANDIDATES = [
     "C:/Windows/Fonts/arialbd.ttf",
+    "/mnt/c/Windows/Fonts/arialbd.ttf",
     "C:/Windows/Fonts/segoeuib.ttf",
+    "/mnt/c/Windows/Fonts/segoeuib.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 ]
 FONT_CANDIDATES = [
     "C:/Windows/Fonts/arial.ttf",
+    "/mnt/c/Windows/Fonts/arial.ttf",
     "C:/Windows/Fonts/segoeui.ttf",
+    "/mnt/c/Windows/Fonts/segoeui.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 ]
 
